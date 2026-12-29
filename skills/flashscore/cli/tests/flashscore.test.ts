@@ -234,6 +234,14 @@ describe("commands", () => {
     expect(JSON.stringify(out)).not.toContain("Umpire");
     expect(calls.filter((c) => c.url.includes("/feed/")).map((c) => new URL(c.url).pathname.split("/").pop())).toEqual(["df_sur_1_AAAAAAAA", "dc_1_AAAAAAAA", "df_st_1_AAAAAAAA", "df_mh_1_AAAAAAAA"]);
   });
+  test("match show: a finished match whose DD repeats its start has no end time", async () => {
+    const sameEnd = feed({ DA: "3", DB: "3", DC: "1800000000", DD: "1800000000", DE: "2", DF: "0", AZ: "1", DX: "HH" });
+    const { ctx } = flashscore({ df_sur_1_AAAAAAAA: sur, dc_1_AAAAAAAA: sameEnd });
+    const out: any = await matchShow.run({ id: "AAAAAAAA", stats: false, points: false }, ctx);
+    expect([out.startUtc, out.endUtc]).toEqual(["2027-01-15T08:00:00.000Z", null]);
+    const { ctx: ctx2 } = flashscore({ df_sur_1_AAAAAAAA: sur, dc_1_AAAAAAAA: core });
+    expect(((await matchShow.run({ id: "AAAAAAAA", stats: false, points: false }, ctx2)) as any).endUtc).toBe("2027-01-15T10:00:00.000Z");
+  });
   test("match show: a scheduled match with TV records only exists; without flags no section is read", async () => {
     const { ctx, calls } = flashscore({ df_sur_1_AAAAAAAA: feed({ TVT: "", TVB: "Bookmaker A" }, {}, { A1: "" }), dc_1_AAAAAAAA: feed({ DA: "1", DB: "1", DC: "1800000000", DX: "HH,TV" }) });
     const out: any = await matchShow.run({ id: "AAAAAAAA", stats: false, points: false }, ctx);
