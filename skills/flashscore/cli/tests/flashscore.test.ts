@@ -101,6 +101,13 @@ describe("tennis mapping", () => {
     const out = toList({ empty: false, SA: "2", groups: [{ header: h, matches: [singles, { ...singles, AA: "BBBBBBBB", PX: "P1/P2", PY: "P3/P4" }] }] } as never);
     expect(out.matches.map((m) => m.matchType)).toEqual(["singles", "doubles"]);
   });
+  test("a tournament with no page yet (ZL //) takes its category from ZAF, else from the title, and has no url", () => {
+    const list = (h: object) => toList({ empty: false, SA: "2", groups: [{ header: h, matches: [singles] }] } as never).tournaments[0]!;
+    const t = list({ ...HEADER, ZA: "ITF MEN - SINGLES: Town A (Country A), clay", ZL: "//", ZAF: "ITF Men - Singles" });
+    expect([t.categorySlug, t.tour, t.gender, t.matchType, t.path, t.url]).toEqual(["itf-men-singles", "itf-men", "men", "singles", null, null]);
+    const u = list({ ...HEADER, ZA: "WTA - DOUBLES: Town A (Country A), hard", ZL: "//", ZAF: undefined });
+    expect([u.categorySlug, u.tour, u.gender, u.matchType, u.url]).toEqual(["wta-doubles", "wta", "women", "doubles", null]);
+  });
   test("the title gives name, country, surface and indoor", () => {
     expect(splitTitle("ATP - SINGLES: Finals - Town (World), hard (indoor)")).toEqual({ name: "Finals - Town", country: "World", surface: "hard", indoor: true });
     expect(splitTitle("MIXED DOUBLES: Open A (Country A), clay")).toEqual({ name: "Open A", country: "Country A", surface: "clay", indoor: false });

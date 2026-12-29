@@ -88,8 +88,8 @@ export type Tournament = {
   country: string | null;
   surface: "hard" | "clay" | "grass" | "carpet" | null;
   indoor: boolean;
-  path: string;
-  url: string;
+  path: string | null;
+  url: string | null;
 };
 
 /** `ATP - SINGLES: Finals - Turin (World), hard (indoor)` → name, country, surface, indoor. */
@@ -101,8 +101,18 @@ export function splitTitle(title: string): { name: string; country: string | nul
   return { name: (m[1] ?? rest).trim() || rest, country: text(m[2]), surface, indoor: /indoor/.test(kind) };
 }
 
+/** `ITF Men - Singles` → `itf-men-singles`: the category slug ZL carries, written from the category's name. */
+export function slugFromCategory(category: string | undefined): string | null {
+  const slug = (category ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return slug || null;
+}
+
 export function toTournament(h: TournamentHeader): Tournament {
-  const slug = h.ZL.split("/").filter(Boolean)[1] ?? null;
+  // A tournament Flashscore has just added can have no page yet (ZL "//"): its category then comes from ZAF, or
+  // from the title before ":" ("ITF MEN - SINGLES: …").
+  const segments = h.ZL.split("/").filter(Boolean);
+  const path = segments.length >= 2 ? h.ZL : null;
+  const slug = segments[1] ?? slugFromCategory(h.ZAF ?? (h.ZA.includes(": ") ? h.ZA.slice(0, h.ZA.indexOf(": ")) : undefined));
   const t = splitTitle(h.ZA);
   return {
     id: h.ZE && h.ZE !== "0" ? h.ZE : null,
@@ -117,8 +127,8 @@ export function toTournament(h: TournamentHeader): Tournament {
     country: t.country,
     surface: t.surface,
     indoor: t.indoor,
-    path: h.ZL,
-    url: WWW + h.ZL,
+    path,
+    url: path && WWW + path,
   };
 }
 
@@ -253,8 +263,8 @@ export const tournamentOut = z.object({
   country: nn(z.string()),
   surface: nn(z.enum(["hard", "clay", "grass", "carpet"])),
   indoor: z.boolean(),
-  path: z.string().min(1),
-  url: z.string().min(1),
+  path: nn(z.string().min(1)),
+  url: nn(z.string().min(1)),
 });
 const sideOut = z.object({
   name: z.string(),
