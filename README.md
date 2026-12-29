@@ -36,7 +36,7 @@ From one unattended explore Capture (`captures/explore/`: the tennis page, a fin
 Task 1: "a day's matches, scheduled, live and finished"
   command: match list [--day <-7..7>] [--sport tennis]
   output:  sport, day, date
-           tournaments: [{id|null, stageId, name, title, category, categorySlug, tour, gender|null, matchType|null, country, surface|null, indoor, path, url}]
+           tournaments: [{id|null, stageId, name, title, category, categorySlug, tour, gender|null, matchType|null, country, surface|null, indoor, path|null, url|null}]
            matches: [{id, tournamentIndex, startUtc, endUtc|null, status, statusCode, resultType|null, matchType,
                       home/away: {name, shortName, id, playerIds[], players: [{name, country, countryId}], slug, image|null},
                       homeSets|null, awaySets|null, winner|null, sets: [{home, away, homeTiebreak|null, awayTiebreak|null}],

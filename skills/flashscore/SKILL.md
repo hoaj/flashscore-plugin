@@ -2,7 +2,7 @@
 name: flashscore
 description: "Use when the user asks for tennis scores or stats from Flashscore (flashscore.com): a UTC day's matches from 7 days back to 7 ahead (scheduled, live, finished) with tournament, players and sets with tiebreaks; one match's status, set durations, seeds, venue, statistics and point by point; head-to-head before or after a match; a tournament's draw with rounds and seeds; a player's results going back years; ATP and WTA rankings (singles, doubles, race). Read only."
 ---
-<!-- version: 0.1.0 -->
+<!-- version: 0.1.1 -->
 
 # flashscore
 

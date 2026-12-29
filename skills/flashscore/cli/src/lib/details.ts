@@ -123,7 +123,8 @@ export function toMatchShow(
   return {
     id,
     startUtc: iso(core.DC)!,
-    endUtc: core.DA === "3" ? iso(core.DD) : null,
+    // A match Flashscore has no end time for (most ITF matches) carries its start in DD.
+    endUtc: core.DA === "3" && Number(core.DD) > Number(core.DC) ? iso(core.DD) : null,
     status: statusOf(core.DA, core.DB),
     statusCode: Number(core.DB),
     winner: side(core.AZ),

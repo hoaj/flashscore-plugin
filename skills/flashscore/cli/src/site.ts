@@ -27,7 +27,7 @@ export default defineSite({
   plugin: "flashscore",
   skill: "flashscore",
   repo: "hoaj/flashscore-plugin",
-  version: "0.1.0",
+  version: "0.1.1",
   generatedWith: "0.37.0",
   origin: "https://global.flashscore.ninja",
   graphqlPath: "/graphql",
