@@ -1,0 +1,144 @@
+{
+  "operation": "GET /2/x/feed/nl_2_59",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "2.flashscore.ninja",
+  "method": "GET",
+  "path": "/2/x/feed/nl_2_59",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null,
+      "x-fsign": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "text/html",
+      "headers": {
+        "access-control-allow-origin": null,
+        "access-control-expose-headers": null,
+        "age": null,
+        "cache-control": null,
+        "content-encoding": null,
+        "content-type": "text/html",
+        "date": null,
+        "etag": null,
+        "expires": null,
+        "server": null,
+        "vary": null,
+        "x-age": null,
+        "x-fsds-fsnews": null,
+        "x-pc": null,
+        "x-times": null,
+        "x-ttlset": null,
+        "x-vname": null
+      },
+      "body": {
+        "kind": "json",
+        "shape": {
+          "type": "object",
+          "fields": {
+            "data": {
+              "type": "object",
+              "fields": {
+                "name": {
+                  "type": "string"
+                },
+                "sections": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "fields": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "direction": {
+                        "type": "string"
+                      },
+                      "typeId": {
+                        "type": "number"
+                      },
+                      "id": {
+                        "type": "number"
+                      },
+                      "topicPageLink": {
+                        "type": "null"
+                      },
+                      "articles": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "fields": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "published": {
+                              "type": "number"
+                            },
+                            "editedAt": {
+                              "type": "union",
+                              "anyOf": [
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
+                            "url": {
+                              "type": "string"
+                            },
+                            "images": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "fields": {
+                                  "variantType": {
+                                    "type": "number"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  },
+                                  "altText": {
+                                    "type": "string"
+                                  },
+                                  "credit": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "articleType": {
+                              "type": "string"
+                            },
+                            "isTopped": {
+                              "type": "boolean"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seen": 1,
+  "aborted": 0
+}

@@ -1,0 +1,51 @@
+{
+  "operation": "GET /2/x/feed/cmc_1",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "2.flashscore.ninja",
+  "method": "GET",
+  "path": "/2/x/feed/cmc_1",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null,
+      "x-fsign": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "text/plain",
+      "headers": {
+        "access-control-allow-origin": null,
+        "access-control-expose-headers": null,
+        "age": null,
+        "cache-control": null,
+        "content-encoding": null,
+        "content-type": "text/plain",
+        "date": null,
+        "etag": null,
+        "expires": null,
+        "server": null,
+        "vary": null,
+        "x-age": null,
+        "x-pc": null,
+        "x-signature": null,
+        "x-times": null,
+        "x-ttlset": null,
+        "x-vname": null
+      },
+      "body": {
+        "kind": "text"
+      }
+    }
+  ],
+  "seen": 4,
+  "aborted": 0
+}

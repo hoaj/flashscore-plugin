@@ -1,0 +1,19 @@
+{
+  "task": "match-h2h",
+  "startPath": "/tennis/",
+  "write": false,
+  "from": "explore",
+  "operations": [
+    {
+      "operation": "GET /2/x/feed/:id",
+      "kind": "rest",
+      "effect": "read",
+      "method": "GET",
+      "host": "2.flashscore.ninja",
+      "path": "/2/x/feed/:id",
+      "file": "2.flashscore.ninja-GET-2-x-feed-id.shape.json",
+      "seen": 7,
+      "aborted": 0
+    }
+  ]
+}

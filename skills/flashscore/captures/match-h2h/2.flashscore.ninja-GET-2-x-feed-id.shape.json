@@ -1,0 +1,57 @@
+{
+  "operation": "GET /2/x/feed/:id",
+  "kind": "rest",
+  "effect": "read",
+  "resourceType": "fetch",
+  "host": "2.flashscore.ninja",
+  "method": "GET",
+  "path": "/2/x/feed/:id",
+  "request": {
+    "headers": {
+      "accept": "*/*",
+      "origin": null,
+      "referer": null,
+      "sec-ch-ua": null,
+      "sec-ch-ua-mobile": null,
+      "sec-ch-ua-platform": null,
+      "user-agent": null,
+      "x-fsign": null
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "text/plain",
+      "headers": {
+        "access-control-allow-origin": null,
+        "access-control-expose-headers": null,
+        "age": null,
+        "cache-control": null,
+        "content-encoding": null,
+        "content-type": "text/plain",
+        "date": null,
+        "etag": null,
+        "expires": null,
+        "server": null,
+        "vary": null,
+        "x-age": null,
+        "x-geoip2-city-name": null,
+        "x-geoip2-country-code": null,
+        "x-geoip2-iso-subdivision-code-0": null,
+        "x-geoip2-subdivision-code-0": null,
+        "x-geoip2-subdivision-name-0": null,
+        "x-geoip2-subdivision-name-1": null,
+        "x-pc": null,
+        "x-signature": null,
+        "x-times": null,
+        "x-ttlset": null,
+        "x-vname": null
+      },
+      "body": {
+        "kind": "text"
+      }
+    }
+  ],
+  "seen": 6,
+  "aborted": 0
+}

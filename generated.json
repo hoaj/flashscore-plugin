@@ -1,0 +1,9 @@
+{
+  "generatedWith": "0.37.0",
+  "maintainer": "hoaj",
+  "pluginDir": ".",
+  "tagPrefix": "v",
+  "skills": {
+    "flashscore": "0.37.0"
+  }
+}

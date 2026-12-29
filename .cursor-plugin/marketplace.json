@@ -1,0 +1,16 @@
+{
+  "name": "flashscore",
+  "owner": {
+    "name": "hoaj"
+  },
+  "metadata": {
+    "description": "Read Flashscore's public tennis scores: matches by day (scheduled, live, finished), match details with statistics and point by point, head-to-head, tournament draws, player results and ATP/WTA rankings."
+  },
+  "plugins": [
+    {
+      "name": "flashscore",
+      "source": "./",
+      "description": "Read Flashscore's public tennis scores: matches by day (scheduled, live, finished), match details with statistics and point by point, head-to-head, tournament draws, player results and ATP/WTA rankings."
+    }
+  ]
+}
